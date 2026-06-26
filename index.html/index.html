@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FCL整箱集装箱培训 · Raymond专属 | GlobalVertical二区</title>
+  <style>
+    :root {
+      --bg: #050510;
+      --surface: rgba(10, 15, 28, 0.65);
+      --border: rgba(0, 255, 255, 0.18);
+      --primary: #00f0ff;
+      --secondary: #ff00c8;
+      --gold: #ffd700;
+      --text: #e0e8f0;
+      --text-secondary: #8899bb;
+      --glow-cyan: 0 0 12px rgba(0, 240, 255, 0.45);
+      --glow-pink: 0 0 12px rgba(255, 0, 200, 0.45);
+      --glow-gold: 0 0 12px rgba(255, 215, 0, 0.5);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font: 'Rajdhani', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
+    }
+    /* 动态网格背景 */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: 0;
+      pointer-events: none;
+      animation: gridMove 20s linear infinite;
+    }
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 40px 40px; }
+    }
+    /* 扫描线效果 */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(0deg, rgba(0,240,255,0.01) 0px, rgba(0,240,255,0.01) 2px, transparent 2px, transparent 4px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      position: relative;
+      z-index: 2;
+    }
+    /* 顶部导航条 */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(5, 5, 20, 0.7);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+      box-shadow: 0 4px 20px rgba(0, 240, 255, 0.08);
+      padding: 0 24px;
+    }
+    .top-bar-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .top-bar .brand {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      color: var(--primary);
+      text-shadow: var(--glow-cyan);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .top-bar .meta span {
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      color: var(--primary);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      margin-left: 10px;
+    }
+    /* 章节卡片 */
+    .section {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 32px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .section:hover {
+      border-color: rgba(0, 240, 255, 0.5);
+      box-shadow: 0 8px 40px rgba(0, 240, 255, 0.15), 0 0 0 1px rgba(0, 240, 255, 0.15);
+    }
+    .section-header {
+      padding: 18px 28px;
+      background: rgba(0, 240, 255, 0.04);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.18);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .section-header .icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(255, 0, 200, 0.15));
+      border: 1px solid rgba(0, 240, 255, 0.5);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      color: var(--primary);
+      text-shadow: var(--glow-cyan);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
+    }
+    .section-header h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #00f0ff, #b366ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-body {
+      padding: 24px 28px;
+    }
+    /* 表格 */
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 8px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 600px;
+    }
+    table thead th {
+      background: rgba(0, 240, 255, 0.08);
+      color: var(--primary);
+      font-weight: 600;
+      padding: 12px 8px;
+      border-bottom: 2px solid rgba(0, 240, 255, 0.4);
+      text-align: center;
+      letter-spacing: 0.5px;
+      text-shadow: 0 0 6px rgba(0, 240, 255, 0.4);
+    }
+    table tbody td {
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      text-align: center;
+      color: #cbd5e1;
+    }
+    table tbody tr:hover td {
+      background: rgba(0, 240, 255, 0.04);
+    }
+    .gold-highlight {
+      color: var(--gold);
+      font-weight: 700;
+      text-shadow: var(--glow-gold);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 12px;
+      border-radius: 14px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .tag-s { background: rgba(0, 240, 255, 0.12); color: #00f0ff; border: 1px solid rgba(0, 240, 255, 0.4); }
+    .tag-b { background: rgba(255, 0, 200, 0.12); color: #ff66d9; border: 1px solid rgba(255, 0, 200, 0.4); }
+    .highlight-box {
+      background: rgba(255, 215, 0, 0.06);
+      border-left: 4px solid var(--gold);
+      padding: 12px 18px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: #ddddcc;
+      box-shadow: 0 0 14px rgba(255, 215, 0, 0.15);
+    }
+    .flow-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 10px 0;
+    }
+    .flow-step {
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      padding: 4px 14px;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      color: #b0f0ff;
+      letter-spacing: 0.3px;
+    }
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin: 8px 0;
+    }
+    .mini-card {
+      background: rgba(15, 20, 35, 0.55);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(0, 240, 255, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .mini-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--primary), var(--secondary));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .mini-card:hover {
+      border-color: rgba(0, 240, 255, 0.5);
+      box-shadow: 0 4px 18px rgba(0, 240, 255, 0.2);
+      transform: translateY(-2px);
+    }
+    .mini-card:hover::before {
+      opacity: 1;
+    }
+    .mini-card h4 {
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-size: 1rem;
+      letter-spacing: 0.8px;
+      text-shadow: 0 0 6px rgba(0, 240, 255, 0.3);
+    }
+    .file-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: background 0.2s;
+    }
+    .file-item:hover {
+      background: rgba(0, 240, 255, 0.03);
+    }
+    .file-name {
+      font-weight: 700;
+      color: #b0f0ff;
+      min-width: 140px;
+      letter-spacing: 0.5px;
+    }
+    /* 动画呼吸灯 */
+    @keyframes breathe {
+      0% { box-shadow: 0 0 8px rgba(0, 240, 255, 0.2); }
+      50% { box-shadow: 0 0 20px rgba(0, 240, 255, 0.5), 0 0 8px rgba(255, 0, 200, 0.3); }
+      100% { box-shadow: 0 0 8px rgba(0, 240, 255, 0.2); }
+    }
+    .section {
+      animation: breathe 4s infinite ease-in-out;
+    }
+    /* 右侧滚动指示器 */
+    .scroll-indicator {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .scroll-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(0, 240, 255, 0.4);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .scroll-dot.active {
+      background: var(--primary);
+      box-shadow: 0 0 14px var(--primary);
+      border-color: #fff;
+    }
+    @media (max-width: 768px) {
+      .container { padding: 12px 14px; }
+      .section-body { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div class="brand">⬡ FCL 整箱培训</div>
+    <div class="meta">
+      <span>👤 Raymond</span>
+      <span>🌐 GlobalVertical II</span>
+    </div>
+  </div>
+</div>
+
+<div class="scroll-indicator" id="scrollIndicator"></div>
+
+<div class="container">
+
+  <!-- 一、集装箱类型 -->
+  <div class="section">
+    <div class="section-header"><div class="icon">📐</div><h2>一、标准集装箱类型 · 内部尺寸与限重</h2></div>
+    <div class="section-body">
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>类型</th><th>内部尺寸 (长×宽×高)</th><th>门框 (宽×高)</th><th>容积</th><th>最大配货</th><th>最大总重</th><th>皮重</th><th>净载重</th></tr></thead>
+          <tbody>
+            <tr><td><strong>20GP</strong></td><td>5.90×2.35×2.39m</td><td>2.34×2.28m</td><td>33.1m³</td><td class="gold-highlight">28-30CBM</td><td>30,480kg</td><td>2,200kg</td><td>28,000kg</td></tr>
+            <tr><td><strong>40GP</strong></td><td>12.03×2.35×2.39m</td><td>2.34×2.28m</td><td>67.5m³</td><td class="gold-highlight">58-60CBM</td><td>30,480kg</td><td>3,600kg</td><td>26,800kg</td></tr>
+            <tr><td><strong>40HQ/HC</strong></td><td>12.03×2.35×2.70m</td><td>2.34×2.58m</td><td>76.3m³</td><td class="gold-highlight">68-70CBM</td><td>30,480kg</td><td>3,900kg</td><td>26,500kg</td></tr>
+            <tr><td><strong>45HQ/HC</strong></td><td>13.56×2.35×2.70m</td><td>2.34×2.58m</td><td>86.0m³</td><td class="gold-highlight">76-78CBM</td><td>32,500kg</td><td>4,600kg</td><td>27,900kg</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="highlight-box">💡 重货优先20GP；轻泡货用40HQ/45HQ；货物高度超2.39m必选高柜。</div>
+    </div>
+  </div>
+
+  <!-- 二、运输模式 + FOB费用明细 -->
+  <div class="section">
+    <div class="section-header"><div class="icon">🚚</div><h2>二、四种运输模式 · 流程环节与FOB费用承担</h2></div>
+    <div class="section-body">
+      <div class="grid-cards">
+        <div class="mini-card"><h4>⚓ 港到港</h4><div class="flow-row"><span class="flow-step">装船</span>→<span class="flow-step">海运</span>→<span class="flow-step">卸船</span></div><p><span class="tag tag-s">供应商</span> 拖车+报关+THC</p><p><span class="tag tag-b">客户</span> 海运费+卸船/港杂</p></div>
+        <div class="mini-card"><h4>🚪 门到门</h4><div class="flow-row"><span class="flow-step">装货</span>→<span class="flow-step">拖车</span>→<span class="flow-step">报关</span>→<span class="flow-step">装船</span>→<span class="flow-step">海运</span>→<span class="flow-step">卸船</span>→<span class="flow-step">清关</span>→<span class="flow-step">送货</span></div><p><span class="tag tag-s">供应商</span> 工厂→装运港</p><p><span class="tag tag-b">客户</span> 海运+目的港全程</p></div>
+        <div class="mini-card"><h4>🏗️ 港到门</h4><div class="flow-row"><span class="flow-step">装船</span>→<span class="flow-step">海运</span>→<span class="flow-step">卸船</span>→<span class="flow-step">清关</span>→<span class="flow-step">送货</span></div><p><span class="tag tag-s">供应商</span> 报关+港杂</p><p><span class="tag tag-b">客户</span> 海运+目的港费用</p></div>
+        <div class="mini-card"><h4>📦 门到港</h4><div class="flow-row"><span class="flow-step">装货</span>→<span class="flow-step">拖车</span>→<span class="flow-step">报关</span>→<span class="flow-step">装船</span>→<span class="flow-step">海运</span>→<span class="flow-step">卸船</span></div><p><span class="tag tag-s">供应商</span> 工厂→装运港</p><p><span class="tag tag-b">客户</span> 海运+卸船/港杂</p></div>
+      </div>
+      <div class="highlight-box">⚠️ FOB核心：供应商责任至货物越过船舷。以上费用划分基于FOB。</div>
+    </div>
+  </div>
+
+  <!-- 三、FOB / EXW 速查 -->
+  <div class="section">
+    <div class="section-header"><div class="icon">💰</div><h2>三、FOB vs EXW 收费责任速查</h2></div>
+    <div class="section-body">
+      <div class="grid-cards">
+        <div class="mini-card"><h4>🔵 FOB</h4><p>供应商：工厂→装船（拖车+报关+港杂）<br>客户：海运+目的港所有费用</p></div>
+        <div class="mini-card"><h4>🟠 EXW</h4><p>全部费用由国外客户承担（从工厂提货开始）<br>供应商仅负责工厂备货</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 四、关键术语 -->
+  <div class="section">
+    <div class="section-header"><div class="icon">📖</div><h2>四、关键术语 · 时间 / 提单 / 费用</h2></div>
+    <div class="section-body">
+      <div class="grid-cards">
+        <div class="mini-card"><h4>⏱️ ETD</h4><p>预计开船时间，所有节点基准。</p></div>
+        <div class="mini-card"><h4>🏁 ETA</h4><p>预计到达，收货人清关参考。</p></div>
+        <div class="mini-card"><h4>📅 OBD</h4><p>实际装船日期，提单显示。</p></div>
+        <div class="mini-card"><h4>⏳ TT</h4><p>Transit Time 航程天数。</p></div>
+        <div class="mini-card"><h4>📜 正本提单</h4><p>物权凭证，凭正本提货。</p></div>
+        <div class="mini-card"><h4>⚡ 电放提单</h4><p>放弃正本，电放通知提货。</p></div>
+        <div class="mini-card"><h4>🌊 海运单</h4><p>非物权凭证，凭身份提货。</p></div>
+        <div class="mini-card"><h4>🏷️ MB/L / HB/L</h4><p>船东主单 vs 货代分单。</p></div>
+        <div class="mini-card"><h4>⏱️ Demurrage</h4><p>码头滞箱费，免费期后按天。</p></div>
+        <div class="mini-card"><h4>🏭 Detention</h4><p>滞柜费，提走未按时还空箱。</p></div>
+        <div class="mini-card"><h4>🏗️ Port Storage</h4><p>港内堆存费。</p></div>
+        <div class="mini-card"><h4>🛃 THC</h4><p>码头操作费。</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 五、THC / DTHC 明细 -->
+  <div class="section">
+    <div class="section-header"><div class="icon">🧾</div><h2>五、码头操作费 (THC/DTHC) 明细小类</h2></div>
+    <div class="section-body">
+      <div class="mini-card" style="margin-bottom:16px;">
+        <h4>⚓ 起运港 THC (供应商支付)</h4>
+        <div class="table-wrapper"><table>
+          <thead><tr><th>费用小类</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>集装箱装卸费</td><td>重箱卸车/装船</td></tr>
+            <tr><td>港内拖车费</td><td>码头内水平运输</td></tr>
+            <tr><td>堆存费(免费期内)</td><td>出口重箱免费堆存5-7天</td></tr>
+            <tr><td>冲洗/检查费</td><td>箱况不良清理</td></tr>
+            <tr><td>铅封费</td><td>封条成本</td></tr>
+            <tr><td>ISPS安保费</td><td>港口设施保安</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="mini-card">
+        <h4>🏁 目的港 DTHC (客户支付)</h4>
+        <div class="table-wrapper"><table>
+          <thead><tr><th>费用小类</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>卸船费</td><td>船舶卸至堆场</td></tr>
+            <tr><td>港内堆存费</td><td>超免租期后收取</td></tr>
+            <tr><td>港内移位费</td><td>移箱至验关区</td></tr>
+            <tr><td>清洗费</td><td>还箱脏污清洗</td></tr>
+            <tr><td>修箱费</td><td>箱体破损维修</td></tr>
+            <tr><td>目的港安保费</td><td>码头安全相关</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="highlight-box">📌 FOB下起运港THC由卖方承担，目的港DTHC由买方承担。EXW全部买方承担。</div>
+    </div>
+  </div>
+
+  <!-- 六、时间节点 -->
+  <div class="section">
+    <div class="section-header"><div class="icon">⏰</div><h2>六、时间节点 · 截还柜 → 截单 → 截关</h2></div>
+    <div class="section-body">
+      <div class="grid-cards">
+        <div class="mini-card"><h4>📦 ① 截还柜 · ETD前5~6天</h4><p>确认提还柜时间、柜号、拖车/车牌及堆场安排。</p></div>
+        <div class="mini-card"><h4>📝 ② 截单 · ETD前3~4天</h4><p>提交SI补料：收发通、品名、件毛体等。</p></div>
+        <div class="mini-card"><h4>🛃 ③ 截关 · ETD前2~3天</h4><p>完成报关：发票、箱单、HS编码等，获放行。</p></div>
+      </div>
+      <div class="highlight-box">⚠️ 所有节点遇周末/公休日，须提前至<strong>前一个工作日</strong>完成。</div>
+    </div>
+  </div>
+
+  <!-- 七、文件清单 -->
+  <div class="section">
+    <div class="section-header"><div class="icon">📄</div><h2>七、FCL出口文件清单 · 时间节点对应</h2></div>
+    <div class="section-body">
+      <div class="file-item"><span class="file-name">📋 订舱委托书</span><span class="tag">Booking</span><span>⏱️ 船期前7~10天</span><span>申请舱位，获S/O</span></div>
+      <div class="file-item"><span class="file-name">📦 装箱单</span><span class="tag">Packing List</span><span>⏱️ 截关前</span><span>件重尺明细</span></div>
+      <div class="file-item"><span class="file-name">🧾 商业发票</span><span class="tag">Invoice</span><span>⏱️ 截关前</span><span>完税价格依据</span></div>
+      <div class="file-item"><span class="file-name">🛃 出口报关单</span><span class="tag">Customs Declaration</span><span>⏱️ 截关前放行</span><span>法定申报</span></div>
+      <div class="file-item"><span class="file-name">📜 提单</span><span class="tag">B/L</span><span>⏱️ 开船后签发</span><span>物权凭证</span></div>
+      <div class="file-item"><span class="file-name">⚖️ VGM申报</span><span class="tag">VGM</span><span>⏱️ 截单前</span><span>核实总重</span></div>
+      <div class="file-item"><span class="file-name">🏷️ 产地证</span><span class="tag">C/O</span><span>⏱️ 开船前后</span><span>关税减免</span></div>
+      <div class="file-item"><span class="file-name">🪵 熏蒸证书</span><span class="tag">Fumigation</span><span>⏱️ 装箱后</span><span>实木包装</span></div>
+      <div class="file-item"><span class="file-name">🔬 商检证书</span><span class="tag">Inspection</span><span>⏱️ 出货前</span><span>第三方检验</span></div>
+      <div class="file-item"><span class="file-name">⚠️ 危险品证书</span><span class="tag">DG Cert.</span><span>⏱️ 订舱时</span><span>MSDS+危包证</span></div>
+    </div>
+  </div>
+
+  <!-- 八、常见问题 -->
+  <div class="section">
+    <div class="section-header"><div class="icon">🛠️</div><h2>八、常见问题与解决方案</h2></div>
+    <div class="section-body">
+      <div class="grid-cards">
+        <div class="mini-card"><h4>⚠️ 超重拒收</h4><p>预留200kg余量，安排掏箱减重。</p></div>
+        <div class="mini-card"><h4>📉 甩柜</h4><p>尽早报关进港，要求免费改配。</p></div>
+        <div class="mini-card"><h4>🧾 VGM错误</h4><p>地磅留底，截单前更正。</p></div>
+        <div class="mini-card"><h4>🕒 赶不上截港</h4><p>报关预留2天，拖车提前6h。</p></div>
+        <div class="mini-card"><h4>🏷️ 改单费</h4><p>双人复核SI，截单前4h提交。</p></div>
+        <div class="mini-card"><h4>📦 滞箱费</h4><p>提醒收货人ETA前清关。</p></div>
+        <div class="mini-card"><h4>🔒 提单遗失</h4><p>银行担保重签，推荐电放。</p></div>
+        <div class="mini-card"><h4>🔧 箱况不良</h4><p>提箱严格验箱，拍照换箱。</p></div>
+      </div>
+      <div class="highlight-box">✅ 提前规划、严格流程、及时沟通可避免90%问题。</div>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding:24px 0; color:#8899bb; font-size:0.8rem; letter-spacing:1px;">
+    ⬡ FCL整箱培训 · Raymond专属 · GlobalVertical二区 · 赛博时代版 ⬡
+  </div>
+</div>
+
+<script>
+  (function() {
+    const sections = document.querySelectorAll('.section');
+    const dotsContainer = document.getElementById('scrollIndicator');
+    if (!dotsContainer) return;
+    // 创建导航点
+    sections.forEach((sec, i) => {
+      const dot = document.createElement('div');
+      dot.className = 'scroll-dot';
+      dot.title = sec.querySelector('h2')?.textContent || `章节${i+1}`;
+      dot.addEventListener('click', () => sec.scrollIntoView({ behavior: 'smooth' }));
+      dotsContainer.appendChild(dot);
+    });
+    const dots = document.querySelectorAll('.scroll-dot');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const idx = Array.from(sections).indexOf(entry.target);
+          dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        }
+      });
+    }, { threshold: 0.5 });
+    sections.forEach(sec => observer.observe(sec));
+  })();
+</script>
+</body>
+</html>
